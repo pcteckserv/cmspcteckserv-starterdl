@@ -46,12 +46,12 @@ Escolher apenas uma destas alternativas. A partir daqui, seguir os passos de ins
 
 ## 3. Preparar as dependências privadas antes de instalar
 
-O Core é obtido diretamente de `https://github.com/diogoleitean/pcteckcms_core.git`. A restrição mantém-se em `2.*`; o lock atual fixa a versão `v2.6.10`.
+O Core é obtido diretamente de `https://github.com/pcteckserv/cmspcteckserv-coredl.git`. Este Starter requer Core `^3.17.6`; o lock atual fixa a versão `v3.17.6`. O plugin de formulários de contacto incluído está na versão `2.3.0`, compatível com Core 3.
 
-O plugin de formulários pertence ao repositório `https://github.com/diogoleitean/pcteckcms_plugins.git`. Antes da primeira instalação, descarregar o catálogo para o caminho relativo esperado pelo Composer:
+O plugin de formulários pertence ao repositório `https://github.com/pcteckserv/cmspcteckserv-plugins.git`. Antes da primeira instalação, descarregar o catálogo para o caminho relativo esperado pelo Composer:
 
 ```bash
-git clone --depth 1 https://github.com/diogoleitean/pcteckcms_plugins.git storage/framework/cache/cms-plugin-repository
+git clone --depth 1 https://github.com/pcteckserv/cmspcteckserv-plugins.git storage/framework/cache/cms-plugin-repository
 php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
 composer install
 composer check-platform-reqs

@@ -10,10 +10,9 @@
     "license": "MIT",
     "require": {
         "php": "^8.3",
-        "laravel/framework": "^13.17",
+        "laravel/framework": "^13.46",
         "laravel/tinker": "^3.0",
-        "pcteckserv/cms-contact-forms": "*@dev",
-        "pcteckserv/cms-core": "^3.17.6"
+        "pcteckserv/cms-core": "^3.17.8"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -37,14 +36,6 @@
         }
     },
     "repositories": [
-        {
-            "name": "cms-plugin-contact-forms",
-            "type": "path",
-            "url": "storage/framework/cache/cms-plugin-repository/cmspcteckserv-formularios-de-contacto",
-            "options": {
-                "symlink": false
-            }
-        },
         {
             "type": "git",
             "url": "https://github.com/pcteckserv/cmspcteckserv-coredl.git"
@@ -92,6 +83,19 @@
         }
     },
     "config": {
+        "audit": {
+            "block-insecure": true,
+            "ignore": {
+                "PKSA-4hy6-m98j-dz9f": {
+                    "apply": "block",
+                    "reason": "Exceção temporária revista em 2026-12-10: intervalo Packagist >=12.45.0|<13.27.0 inclui versões corrigidas; o aviso oficial indica correção em 13.27.0 e o Starter exige >=13.46.0. Manter na auditoria e remover após correção dos metadados. https://github.com/laravel/framework/security/advisories/GHSA-5wcm-3v2w-8362"
+                },
+                "PKSA-8qx3-n5y5-vvnd": {
+                    "apply": "block",
+                    "reason": "Exceção temporária revista em 2026-12-10: intervalo Packagist <11.44.1|>=12|<12.1.1 inclui Laravel 13 indevidamente; o aviso oficial afeta versões anteriores e o Starter exige >=13.46.0. Manter na auditoria e remover após correção dos metadados. https://github.com/advisories/GHSA-78fx-h6xr-vch4"
+                }
+            }
+        },
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,

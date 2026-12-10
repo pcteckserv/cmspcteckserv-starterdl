@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7f26541a362db4e493611f844194c169",
+    "content-hash": "13a61a2b2a5a0a61a8ee94c0de76148b",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -2731,59 +2731,12 @@
             "time": "2026-11-18T13:55:22+00:00"
         },
         {
-            "name": "pcteckserv/cms-contact-forms",
-            "version": "dev-main",
-            "dist": {
-                "type": "path",
-                "url": "storage/framework/cache/cms-plugin-repository/cmspcteckserv-formularios-de-contacto",
-                "reference": "095f80591d70854c139c64a166fe3e42d0d82404"
-            },
-            "require": {
-                "illuminate/contracts": "^13.0",
-                "illuminate/database": "^13.0",
-                "illuminate/routing": "^13.0",
-                "illuminate/support": "^13.0",
-                "pcteckserv/cms-core": "^3.1.0",
-                "php": "^8.3"
-            },
-            "require-dev": {
-                "orchestra/testbench": "^11.0",
-                "phpunit/phpunit": "^12.0"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "Pcteckserv\\CmsContactForms\\CmsContactFormsServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Pcteckserv\\CmsContactForms\\": "src/"
-                }
-            },
-            "autoload-dev": {
-                "psr-4": {
-                    "Pcteckserv\\CmsContactForms\\Tests\\": "tests/"
-                }
-            },
-            "license": [
-                "proprietary"
-            ],
-            "description": "Plugin de formulários de contacto para o CMS PCTECKSERV.",
-            "transport-options": {
-                "symlink": false,
-                "relative": true
-            }
-        },
-        {
             "name": "pcteckserv/cms-core",
-            "version": "v3.17.6",
+            "version": "v3.17.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/pcteckserv/cmspcteckserv-coredl.git",
-                "reference": "88a116f19da8213d072609ade3a23f192f32d80a"
+                "reference": "820009b264c531a09340cc7d6b413d76b19289ee"
             },
             "require": {
                 "bacon/bacon-qr-code": "^3.0",
@@ -2818,7 +2771,7 @@
                 "proprietary"
             ],
             "description": "Núcleo administrativo reutilizável do CMS PCTECK.",
-            "time": "2026-12-10T10:01:04+00:00"
+            "time": "2026-12-10T15:24:21+00:00"
         },
         {
             "name": "phpoption/phpoption",
@@ -8852,14 +8805,12 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "pcteckserv/cms-contact-forms": 20
-    },
+    "stability-flags": [],
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
         "php": "^8.3"
     },
-    "platform-dev": {},
+    "platform-dev": [],
     "plugin-api-version": "2.9.0"
 }

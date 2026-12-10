@@ -46,24 +46,40 @@ Escolher apenas uma destas alternativas. A partir daqui, seguir os passos de ins
 
 ## 3. Preparar as dependências privadas antes de instalar
 
-O Core é obtido diretamente de `https://github.com/pcteckserv/cmspcteckserv-coredl.git`. Este Starter requer Core `^3.17.6`; o lock atual fixa a versão `v3.17.6`. O plugin de formulários de contacto incluído está na versão `2.3.0`, compatível com Core 3.
+O Core é obtido diretamente de `https://github.com/pcteckserv/cmspcteckserv-coredl.git`. Este Starter requer Core `^3.17.6`; o lock atual fixa a versão `v3.17.6`.
 
-O plugin de formulários pertence ao repositório `https://github.com/pcteckserv/cmspcteckserv-plugins.git`. Antes da primeira instalação, descarregar o catálogo para o caminho relativo esperado pelo Composer:
+Os plugins opcionais pertencem ao repositório `https://github.com/pcteckserv/cmspcteckserv-pluginsdl.git`. Não há plugins instalados por predefinição; podem ser instalados através de **Sistema → Plugins**. Preparar as dependências do Starter:
 
 ```bash
-git clone --depth 1 https://github.com/pcteckserv/cmspcteckserv-plugins.git storage/framework/cache/cms-plugin-repository
 php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
 composer install
 composer check-platform-reqs
 ```
 
-Executar o clone apenas se essa pasta ainda não existir. O repositório contém o catálogo completo, mas apenas as packages declaradas no Composer são instaladas. O plugin é copiado para `vendor/` com `symlink: false`; o Core é instalado por Git, sem depender de uma pasta irmã da aplicação.
+O CMS obtém o catálogo definido em `CMS_PLUGINS_REPOSITORY_URL` quando se consulta a gestão de plugins. Mudar esse URL não altera o `origin` de uma cópia Git existente. Para mudar de repositório sem eliminar a cópia anterior, definir `CMS_PLUGINS_REPOSITORY_CACHE_PATH` no `.env` com o caminho absoluto de uma nova pasta de cache; o CMS clonará o repositório nessa pasta. Não versionar caminhos locais de cache. O Core é instalado por Git, sem depender de uma pasta irmã da aplicação.
 
 A pasta `packages/cms-core/` não é a dependência configurada e não deve ser utilizada como cópia alternativa do Core.
 
 Autenticar o Git/Composer com uma conta autorizada a ler os dois repositórios. Nunca colocar tokens nos URLs ou em ficheiros versionados. O token `CMS_GITHUB_TOKEN` do `.env` é utilizado pelo CMS; o Composer executado diretamente no terminal tem a sua própria autenticação.
 
 Em clones seguintes, preservar as versões de `composer.lock` e executar `composer install`. Guardar `composer.json` e `composer.lock` no repositório do projeto. Nunca editar diretamente `vendor/`.
+
+### Avisos de segurança do Composer
+
+O Starter exige Laravel `^13.46`, mantendo o bloqueio de dependências vulneráveis ativo.
+Em 10/12/2026 foram confirmados dois intervalos incorretos nos metadados do Packagist:
+`PKSA-4hy6-m98j-dz9f` e `PKSA-8qx3-n5y5-vvnd`. Os avisos oficiais e a justificação
+estão associados às exceções em `config.audit.ignore` do `composer.json`.
+Estas exceções temporárias aplicam-se apenas ao bloqueio (`apply: block`);
+`composer audit --locked` continua a apresentar os avisos e pode terminar com código 1.
+Não interpretar esse resultado como uma auditoria sem avisos. Remover as exceções
+assim que os intervalos forem corrigidos na origem, voltando a validar a resolução
+das dependências. Não desativar `block-insecure` nem alargar as exceções a outros avisos
+sem verificar as versões afetadas nas fontes oficiais.
+
+Esta configuração acompanha novos projetos criados a partir do Starter. Sites já
+existentes necessitam de aplicar e validar a alteração no seu próprio `composer.json`;
+atualizar apenas o Core não modifica automaticamente essa configuração.
 
 ## 4. Configurar o ambiente
 

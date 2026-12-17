@@ -74,6 +74,17 @@ Nunca introduzir problemas de codificação ou caracteres corrompidos. Antes de 
 
 Nunca substituir texto corretamente escrito apenas para contornar problemas de encoding.
 
+### Contactos telefónicos em páginas públicas
+
+Qualquer número de telefone apresentado numa página pública do site deve ser acompanhado da menção correspondente à tipologia do contacto:
+
+- Rede móvel: **(Chamada para rede móvel nacional)**.
+- Rede fixa: **(Chamada para rede fixa nacional)**.
+
+A menção deve estar visível junto ao número, na mesma linha ou imediatamente abaixo. Esta regra aplica-se a todas as ocorrências, incluindo cabeçalhos, rodapés, páginas de contactos, textos legais, componentes e conteúdos editáveis no CMS.
+
+Confirmar a tipologia do número antes de escolher a menção. Ao adicionar ou alterar um contacto telefónico, garantir que a menção acompanha o número e permanece correta.
+
 ---
 
 ## 3. Princípios de Desenvolvimento

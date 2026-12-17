@@ -12,7 +12,8 @@
         "php": "^8.3",
         "laravel/framework": "^13.46",
         "laravel/tinker": "^3.0",
-        "pcteckserv/cms-core": "^3.22.4"
+        "pcteckserv/cms-core": "^3.22.4",
+        "pcteckserv/cms-customers": "^1.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -36,6 +37,17 @@
         }
     },
     "repositories": [
+        {
+            "name": "cms-plugin-customers",
+            "type": "path",
+            "url": "C:\\Users\\PCTECK Redes Sociais\\Desktop\\cmspcteckserv\\cmspcteckserv-starterdl\\storage\\app/private/cms-plugin-releases/pcteckserv/cms-customers/4c4a6c67e04ce40428d8704501946f81f67882bdf0c8e51fccc8ef6ea5057edd",
+            "options": {
+                "symlink": false,
+                "versions": {
+                    "pcteckserv/cms-customers": "1.7.0"
+                }
+            }
+        },
         {
             "type": "git",
             "url": "https://github.com/pcteckserv/cmspcteckserv-coredl.git"

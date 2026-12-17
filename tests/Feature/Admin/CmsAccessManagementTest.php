@@ -152,10 +152,10 @@ class CmsAccessManagementTest extends TestCase
                 'state' => 'active',
                 'roles' => [$superRole->id],
             ])
-            ->assertRedirect(route('admin.users.index'));
+            ->assertRedirect()
+            ->assertSessionHasErrors('roles.0');
 
-        $created = User::query()->where('email', 'tentativa@example.test')->firstOrFail();
-        $this->assertFalse($created->hasCmsRole('core.super_admin'));
+        $this->assertDatabaseMissing((new User)->getTable(), ['email' => 'tentativa@example.test']);
     }
 
     private function superAdmin(): User
